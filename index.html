@@ -1,0 +1,1762 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Mohamed Ahmed Tarek is a cybersecurity professional focused on offensive security, web application security, vulnerability assessment, and bug bounty research.">
+  <title>Mohamed Ahmed Tarek | Offensive CyberSecurity Engineer</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050505;
+      --surface: #101010;
+      --card: #151515;
+      --line: #272727;
+      --text: #fff;
+      --muted: #a0a0a0;
+      --accent: #00ff88;
+      --max: 1160px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.menu-open { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+
+    button, input, textarea { font: inherit; }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    button { color: inherit; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: fixed;
+      top: -80px;
+      left: 16px;
+      z-index: 20;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #00190d;
+    }
+
+    .skip:focus { top: 12px; }
+
+    .progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      height: 2px;
+      width: 0;
+      background: var(--accent);
+      z-index: 21;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #050505ef;
+      border-bottom: 1px solid #ffffff12;
+      backdrop-filter: blur(18px);
+    }
+
+    .navrow {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font: 700 12px var(--mono);
+      letter-spacing: .12em;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid #00ff8866;
+      border-radius: 8px;
+      color: var(--accent);
+      font-size: 15px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      color: #b5b5b5;
+      font-size: 13px;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      padding: 9px 13px;
+      border: 1px solid #00ff8866;
+      border-radius: 4px;
+      color: var(--accent) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #111;
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-bottom: 1px solid #ffffff12;
+      background:
+        radial-gradient(ellipse at 78% 44%, #00ff880d, transparent 38%),
+        linear-gradient(120deg, #050505 42%, #090d0a);
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .19;
+      background-image:
+        linear-gradient(#b7d1bc12 1px, transparent 1px),
+        linear-gradient(90deg, #b7d1bc12 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(90deg, transparent, #000 42%, #000);
+    }
+
+    .hero-grid {
+      min-height: 620px;
+      padding-block: 88px 72px;
+      display: grid;
+      grid-template-columns: 1.22fr .78fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .eyebrow, .kicker, .mono {
+      font-family: var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow, .kicker {
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .eyebrow:before {
+      content: "";
+      display: inline-block;
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+
+    .hero h1 {
+      max-width: 800px;
+      margin: 22px 0 18px;
+      font-size: clamp(50px, 7.8vw, 91px);
+      font-weight: 640;
+      letter-spacing: -.075em;
+      line-height: .98;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .headline {
+      max-width: 700px;
+      margin: 0;
+      color: #d8d8d8;
+      font-size: clamp(17px, 2.1vw, 22px);
+      letter-spacing: -.025em;
+    }
+
+    .intro {
+      max-width: 610px;
+      margin: 17px 0 27px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+    }
+
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border: 1px solid #333;
+      border-radius: 4px;
+      background: #111;
+      color: #eee;
+      font-size: 13px;
+      font-weight: 650;
+      transition: transform .2s, border-color .2s, color .2s, background .2s;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #03170d;
+    }
+
+    .button.primary:hover,
+    .button.primary:focus-visible {
+      background: #8dffc5;
+      color: #03170d;
+    }
+
+    .status {
+      display: none;
+      width: max-content;
+      align-items: center;
+      gap: 9px;
+      margin-top: 22px;
+      padding: 6px 10px;
+      border: 1px solid #00ff8833;
+      border-radius: 99px;
+      background: #00ff880b;
+      color: #baffd9;
+      font: 10px var(--mono);
+      letter-spacing: .06em;
+    }
+
+    .status.visible { display: flex; }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px #00ff88;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    .portrait {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.65;
+      display: grid;
+      place-items: center;
+      border: 1px solid #ffffff20;
+      border-radius: 8px;
+      background: linear-gradient(155deg, #151a17, #0a0b0a 70%);
+    }
+
+    .portrait:before,
+    .portrait:after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .portrait:before {
+      inset: 15px;
+      border: 1px solid #ffffff12;
+      border-radius: 3px;
+    }
+
+    .portrait:after {
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent 0 5px, #fff 6px);
+      opacity: .018;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .portrait-placeholder {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .monogram {
+      width: 116px;
+      height: 116px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #00ff8855;
+      border-radius: 50%;
+      color: var(--accent);
+      font: 40px var(--mono);
+      box-shadow: 0 0 80px #00ff880d, inset 0 0 45px #00ff8809;
+    }
+
+    .photo-note {
+      margin-top: 16px;
+      color: #858585;
+      font: 10px var(--mono);
+      letter-spacing: .09em;
+    }
+
+    .portrait-caption {
+      position: absolute;
+      right: -24px;
+      bottom: 30px;
+      padding: 13px 15px;
+      border: 1px solid #ffffff1c;
+      border-radius: 5px;
+      background: #101210;
+      font: 10px/1.7 var(--mono);
+      letter-spacing: .05em;
+      color: #b4b9b5;
+    }
+
+    .portrait-caption b {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .section {
+      padding: 92px 0;
+      border-bottom: 1px solid #ffffff12;
+    }
+
+    .section.soft { background: #080908; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 34px;
+      margin-bottom: 38px;
+    }
+
+    .section-head h2 {
+      margin: 10px 0 0;
+      font-size: clamp(31px, 4.2vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      font-weight: 600;
+    }
+
+    .section-note {
+      max-width: 410px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .73fr 1.27fr;
+      gap: 64px;
+    }
+
+    .about-label {
+      padding-top: 8px;
+      color: #818781;
+      font: 11px/2 var(--mono);
+      letter-spacing: .08em;
+    }
+
+    .about-copy {
+      max-width: 750px;
+      color: #c5c5c5;
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    .about-copy strong {
+      color: var(--text);
+      font-weight: 550;
+    }
+
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .interest {
+      min-height: 185px;
+      padding: 23px;
+      border-right: 1px solid var(--line);
+      background: #0b0b0b;
+    }
+
+    .interest:last-child { border-right: 0; }
+
+    .num {
+      color: var(--accent);
+      font: 11px var(--mono);
+    }
+
+    .interest h3 {
+      margin: 28px 0 8px;
+      font-size: 16px;
+      letter-spacing: -.025em;
+    }
+
+    .interest p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /* TECHNICAL SKILLS */
+    .skill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-card { display: contents; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border: 1px solid #00ff8877;
+      border-radius: 999px;
+      background: #151515;
+      color: var(--accent);
+      font: 14px var(--sans);
+      white-space: nowrap;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .tag:hover {
+      background: #00ff8812;
+      border-color: var(--accent);
+    }
+
+    .record-grid, .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .record-card, .social-card {
+      min-height: 150px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--card);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .card-top h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 560;
+    }
+
+    .index {
+      color: #727772;
+      font: 10px var(--mono);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 18px;
+    }
+
+    .placeholder-line {
+      margin: 16px 0 0;
+      color: #858585;
+      font-size: 12px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: -5px 0 20px;
+    }
+
+    .filter {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: transparent;
+      color: #aaa;
+      font-size: 11px;
+    }
+
+    .filter[aria-pressed="true"],
+    .filter:hover {
+      border-color: #00ff8877;
+      color: var(--accent);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .project {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--card);
+    }
+
+    .project-media {
+      height: 170px;
+      display: grid;
+      place-items: center;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse at center, #122018, #0a0c0a 68%);
+      color: #00ff88aa;
+      font: 12px var(--mono);
+      letter-spacing: .1em;
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-body { padding: 21px; }
+
+    .project-body h3 {
+      margin: 9px 0;
+      font-size: 19px;
+      letter-spacing: -.035em;
+    }
+
+    .project-body p {
+      margin: 0;
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 17px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 17px;
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .empty {
+      padding: 34px;
+      border: 1px dashed #343834;
+      border-radius: 6px;
+      background: #0b0c0b;
+      color: #aaa;
+    }
+
+    .empty .mono {
+      color: var(--accent);
+      font-size: 10px;
+    }
+
+    .empty p {
+      margin: 10px 0 0;
+      font-size: 13px;
+    }
+
+    .research-note {
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      border-left: 2px solid var(--accent);
+      background: #0e100e;
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .social-grid { grid-template-columns: repeat(4, 1fr); }
+
+    .social-card {
+      min-height: 118px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: border-color .18s, transform .18s;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+      border-color: #00ff8866;
+    }
+
+    .social-icon {
+      width: 34px;
+      height: 34px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border: 1px solid #414541;
+      border-radius: 5px;
+      color: var(--accent);
+      font: 700 12px var(--mono);
+    }
+
+    .social-info strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 550;
+    }
+
+    .social-info span {
+      display: block;
+      margin-top: 4px;
+      color: #888;
+      font-size: 10px;
+    }
+
+    .social-card.pending { cursor: default; }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .timeline-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #101110;
+    }
+
+    .timeline-card h3 {
+      margin: 11px 0 6px;
+      font-size: 15px;
+    }
+
+    .timeline-card p {
+      margin: 0;
+      color: #929292;
+      font-size: 12px;
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 30px;
+      padding: 35px;
+      border: 1px solid #00ff8833;
+      border-radius: 6px;
+      background: linear-gradient(110deg, #101310, #0c0d0c);
+    }
+
+    .contact-panel h2 {
+      margin: 7px 0;
+      font-size: clamp(26px, 3.6vw, 38px);
+      letter-spacing: -.05em;
+    }
+
+    .contact-panel p {
+      margin: 0;
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .footer {
+      padding: 26px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      color: #7d7d7d;
+      font: 10px var(--mono);
+      letter-spacing: .04em;
+    }
+
+    .footer a { color: #aaa; }
+
+    .dialog {
+      width: min(490px, calc(100% - 32px));
+      padding: 27px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: #111;
+      color: var(--text);
+    }
+
+    .dialog::backdrop {
+      background: #000c;
+      backdrop-filter: blur(3px);
+    }
+
+    .dialog h2 {
+      margin: 0 0 10px;
+      font-size: 23px;
+      letter-spacing: -.04em;
+    }
+
+    .dialog p {
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .dialog .button { margin-top: 8px; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .6s, transform .6s;
+    }
+
+    .reveal.shown {
+      opacity: 1;
+      transform: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .certificate-preview {
+      display: block;
+      margin: 14px 0;
+      max-width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+
+    .certificate-preview img {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      background: #0b0b0b;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        min-height: 570px;
+        grid-template-columns: 1fr .72fr;
+        gap: 32px;
+      }
+
+      .portrait-caption { right: -8px; }
+
+      .interest-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .interest:nth-child(2) { border-right: 0; }
+
+      .interest:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .social-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 34px); }
+
+      html { scroll-padding-top: 72px; }
+
+      .navrow { height: 66px; }
+
+      .menu-toggle { display: block; }
+
+      .nav {
+        position: absolute;
+        inset: 66px 0 auto;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 17px 17px;
+        border-bottom: 1px solid var(--line);
+        background: #080908;
+      }
+
+      .nav.open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .nav a {
+        padding: 12px 5px;
+        border-bottom: 1px solid #ffffff0c;
+      }
+
+      .nav .nav-cta {
+        margin-top: 10px;
+        text-align: center;
+        border: 1px solid #00ff8866;
+      }
+
+      .hero-grid {
+        padding-block: 65px 52px;
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .hero h1 { font-size: clamp(50px, 13vw, 76px); }
+
+      .headline { font-size: 17px; }
+
+      .intro { font-size: 14px; }
+
+      .portrait-wrap {
+        width: min(100%, 320px);
+        margin-inline: auto;
+      }
+
+      .portrait { aspect-ratio: 1 / 1.03; }
+
+      .monogram {
+        width: 98px;
+        height: 98px;
+        font-size: 34px;
+      }
+
+      .portrait-caption {
+        right: -6px;
+        bottom: 20px;
+      }
+
+      .section { padding: 64px 0; }
+
+      .section-head {
+        display: block;
+        margin-bottom: 27px;
+      }
+
+      .section-note { margin-top: 12px; }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .about-copy { font-size: 15px; }
+
+      .about-label { font-size: 10px; }
+
+      .interest {
+        min-height: 158px;
+        padding: 17px;
+      }
+
+      .interest h3 {
+        margin-top: 22px;
+        font-size: 14px;
+      }
+
+      .skill-grid { gap: 8px; }
+
+      .tag {
+        padding: 8px 13px;
+        font-size: 12px;
+        white-space: normal;
+      }
+
+      .timeline-grid { grid-template-columns: 1fr 1fr; }
+
+      .timeline-card { padding: 17px; }
+
+      .project-grid { grid-template-columns: 1fr; }
+
+      .project-media { height: 145px; }
+
+      .social-grid { gap: 8px; }
+
+      .social-card {
+        min-height: 99px;
+        padding: 13px;
+        gap: 9px;
+      }
+
+      .social-icon {
+        width: 30px;
+        height: 30px;
+      }
+
+      .social-info strong { font-size: 12px; }
+
+      .contact-panel {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+
+      .footer { flex-direction: column; }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .timeline-grid { grid-template-columns: 1fr; }
+
+      .social-grid { grid-template-columns: 1fr 1fr; }
+
+      .button {
+        padding-inline: 12px;
+        font-size: 12px;
+      }
+
+      .interest { padding: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap navrow">
+      <a class="brand" href="#top" aria-label="Mohamed Ahmed Tarek home">
+        <span class="mark" aria-hidden="true">M</span>
+        <span>Mohamed Ahmed Tarek</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">MENU</button>
+
+      <nav class="nav" id="mainNav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#focus">Focus</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#background">Background</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Offensive Cybersecurity Engineer / Junior Penetration Tester / Bug Bounty Hunter</div>
+          <h1 id="heroName">Mohamed Ahmed<br><span>Tarek.</span></h1>
+          <p class="headline" id="headline"></p>
+          <p class="intro" id="intro"></p>
+
+          <div class="actions">
+            <a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+            <a class="button" id="cvLink" href="#cv-help">Download CV <span aria-hidden="true">↗</span></a>
+            <a class="button" id="linkedinHero" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/mohamed-ahmed-tarek-bb2b03293/">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="status" id="status">
+            <span class="dot"></span>
+            <span id="statusText"></span>
+          </div>
+        </div>
+
+        <div class="portrait-wrap reveal">
+          <div class="portrait" id="portrait">
+            <div class="portrait-placeholder" id="portraitPlaceholder">
+              <div class="monogram" id="monogram">MT</div>
+              <div class="photo-note">PROFILE PHOTO / PLACEHOLDER</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker"><h1>01 / About</h1></div>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-label"></div>
+          <div class="about-copy" id="aboutCopy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="focus">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker"><h1>02 / Areas of interest</h1></div>
+          </div>
+          <div class="section-note"></div>
+        </div>
+        <div class="interest-grid" id="interestGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker"><h1>03 / Technical skills</h1></div>
+          </div>
+          <div class="section-note"></div>
+        </div>
+        <div class="skill-grid" id="skillGrid"></div>
+      </div>
+    </section>
+
+    <section class="section soft" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker"><h1>04 / Projects &amp; research</h1></div>
+            <h2>Show the work.</h2>
+          </div>
+          <div class="section-note"></div>
+        </div>
+        <div class="filters" id="projectFilters" aria-label="Filter projects"></div>
+        <div class="project-grid" id="projectGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="writeups">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker"><h1>05 / Bug bounty &amp; write-ups</h1></div>
+            <h2>Research, responsibly shared.</h2>
+          </div>
+          <div class="section-note"></div>
+        </div>
+        <div class="record-grid" id="writeupGrid"></div>
+      </div>
+    </section>
+
+    <section class="section soft" id="background">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker"><h1>06 / Background</h1></div>
+            <h2>Learning &amp; experience.</h2>
+          </div>
+          <div class="section-note"></div>
+        </div>
+        <div class="timeline-grid" id="backgroundGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="certifications">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker"><h1>07 / Training &amp; certifications</h1></div>
+          </div>
+        </div>
+        <div class="record-grid" id="credentialGrid"></div>
+      </div>
+    </section>
+
+    <section class="section soft" id="profiles">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker"><h1>08 / Professional profiles</h1></div>
+          </div>
+          <div class="section-note"></div>
+        </div>
+        <div class="social-grid" id="socialGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap contact-panel">
+        <div>
+          <div class="kicker">09 / Contact</div>
+          <h2>Let’s talk security.</h2>
+          <p id="contactCopy"></p>
+        </div>
+        <div class="actions">
+          <a class="button primary" id="contactButton" href="https://www.linkedin.com/in/mohamed-ahmed-tarek-bb2b03293/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© <span id="year"></span> MOHAMED AHMED TAREK</span>
+    <span>TEST ONLY WITH AUTHORIZATION · <a href="#top">BACK TO TOP ↑</a></span>
+  </footer>
+
+  <dialog class="dialog" id="cvDialog" aria-labelledby="cvTitle">
+    <h2 id="cvTitle">CV not uploaded yet</h2>
+    <p>Add your own PDF to the site and set <code>cvPath</code> in the profile configuration. This button will then download that file. No sample CV has been created.</p>
+    <button class="button primary" id="closeDialog" type="button">Understood</button>
+  </dialog>
+
+  <script>
+    const PROFILE = {
+      name: "Mohamed Ahmed Tarek",
+
+      headline: "Offensive Security Professional | Web Application Penetration Testing | Bug Bounty",
+
+      intro: "I’m building practical skills in offensive security, web application testing, vulnerability assessment, and bug bounty research through focused study and hands-on learning.",
+
+      about: "Junior cybersecurity professional and B.Sc. candidate in Computer Science & Information Security at Alexandria National University. I focus on authorized web application and network assessments, vulnerability validation, and clear remediation reporting. Through DEPI's Vulnerability Assessment & Penetration Testing track, ITI cybersecurity training, and controlled labs, I have practiced OWASP Top 10-aligned testing using Burp Suite, Nmap, Metasploit, and SQLmap. My DEPI team capstone assessed two intentionally vulnerable training applications and documented findings and remediation. I am seeking junior penetration testing, vulnerability analyst, or application security opportunities.",
+
+      linkedin: "https://www.linkedin.com/in/mohamed-ahmed-tarek-bb2b03293/",
+      github: "https://github.com/M-2004-lap",
+      email: "mohamedahmedtarek0@gmail.com",
+      cvPath: "Mohamed_Ahmed_Tarek_Abbas_CV.pdf",
+      profileImage: "Personal_Photo.jpg",
+
+      availability: {
+        enabled: false,
+        label: "Open to opportunities"
+      },
+
+      interests: [
+        "Offensive security & ethical hacking",
+        "Offensive security & ethical hacking",
+        "Vulnerability assessment",
+        "Bug bounty research"
+      ],
+
+      skills: [
+        {
+          category: "Web Security",
+          items: [
+            "Vulnerability Assessment",
+            "Web Application Security",
+            "Web Pentesting",
+            "OWASP Top 10",
+            "Risk Assessment",
+            "Threat Modeling",
+            "SQL Injection",
+            "XXE",
+            "JWT",
+            "Secure Coding Standards"
+          ]
+        },
+        {
+          category: "Systems & Networking",
+          items: [
+            "Linux",
+            "Network Security",
+            "Bash Scripting"
+          ]
+        },
+        {
+          category: "Programming & Web",
+          items: [
+            "Python",
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "SQL",
+            "PHP",
+            "C++"
+          ]
+        }
+      ],
+
+      projectCategories: [
+        "Web Security",
+        "Penetration Testing Labs",
+        "Security Automation",
+        "Vulnerability Research",
+        "Academic Projects"
+      ],
+
+      projects: [],
+      writeups: [],
+      education: [],
+      training: [],
+      experience: [],
+
+      certifications: [
+        {
+          title: "ITI Cybersecurity",
+          issuer: "ITI",
+          date: "7/2026-8/2026",
+          status: "COMPLETED",
+          certificateImage: "ITI_1-Month.jpeg"
+        },
+        {
+          title: "ITI Cybersecurity",
+          issuer: "ITI",
+          date: "10/2026-11/2026",
+          status: "COMPLETED",
+          certificateImage: "CyberTalents_certificat.jpg"
+        },
+        {
+          title: "Infrastructure & Security - Vulnerability Analyst and Penetration Tester",
+          issuer: "Digital Egypt Pioneers Program - DEPI",
+          date: "11/2025-7/2026",
+          status: "COMPLETED",
+          certificatePdf: "Mohamed Ahmed Tarek_DEPI_TECH.pdf",
+          certificateImage: "DEPI_TECH.png"
+        },
+        {
+          title: "Security+",
+          issuer: "Udemy",
+          date: "2026",
+          status: "COMPLETED",
+          certificatePdf: "SECURITY+.pdf",
+          certificateImage: "security+.png"
+        },
+        {
+          title: "AWS Academy",
+          issuer: "AWS Academy",
+          date: "2026",
+          status: "COMPLETED",
+          certificatePdf: "AWS_Academy_Graduate___Cloud_Foundations___Training_Badge_Badge20260426-31-9zis0i.pdf",
+          certificateImage: "AWS Foundation.png"
+        },
+        {
+          title: "Sprints Cybersecurity",
+          issuer: "Sprints",
+          date: "2025",
+          status: "COMPLETED",
+          certificatePdf: "sprints(Cybersecurity)Certificate.pdf",
+          certificateImage: "Sprints.png"
+        },
+        {
+          title: "CIB Summer Internship",
+          issuer: "CIB",
+          date: "2025",
+          status: "COMPLETED",
+          certificatePdf: "CIB (certification).pdf",
+          certificateImage: "CIB(certification).png"
+        },
+        {
+          title: "English DEPI",
+          issuer: "Digital Egypt Pioneers Program - DEPI",
+          date: "2026",
+          status: "COMPLETED",
+          certificatePdf: "Certificate Business English DEPI R4 Mohamed Ahmed Tarek - 1052.pdf",
+          certificateImage: "English_depi.png"
+        }
+      ],
+
+      achievements: [],
+
+      profiles: {
+        hackerone: "https://hackerone.com/0xtarek",
+        bugcrowd: "https://bugcrowd.com/h/0xtarek__",
+        tryhackme: "",
+        hackthebox: "",
+        medium: "https://medium.com/@mohamedahmedtarek0"
+      }
+    };
+
+    const profileLinks = [
+      { key: "linkedin", name: "LinkedIn", kind: "Professional profile", icon: "in" },
+      { key: "github", name: "GitHub", kind: "Code & projects", icon: "GH" },
+      { key: "hackerone", name: "HackerOne", kind: "Bug bounty", icon: "H1" },
+      { key: "bugcrowd", name: "Bugcrowd", kind: "Bug bounty", icon: "BC" },
+      { key: "tryhackme", name: "TryHackMe", kind: "Labs & learning", icon: "THM" },
+      { key: "hackthebox", name: "Hack The Box", kind: "Labs & learning", icon: "HTB" },
+      { key: "medium", name: "Medium / Blog", kind: "Writing & research", icon: "M" },
+      { key: "email", name: "Email", kind: "Contact", icon: "@" }
+    ];
+
+    const $ = selector => document.querySelector(selector);
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function safeUrl(value) {
+      try {
+        const url = new URL(value);
+        return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function safeAsset(value) {
+      const path = String(value ?? "").trim();
+
+      if (!path) return "";
+      if (/^https?:\/\//i.test(path)) return safeUrl(path);
+
+      if (
+        /^[a-z][a-z\d+.-]*:/i.test(path) ||
+        path.startsWith("/") ||
+        path.split(/[\\/]/).includes("..")
+      ) {
+        return "";
+      }
+
+      return path;
+    }
+
+    function emptyCard(title, detail) {
+      return `
+        <article class="empty">
+          <div class="mono">NOT PROVIDED YET / ${escapeHtml(title)}</div>
+          <p>${escapeHtml(detail)}</p>
+        </article>
+      `;
+    }
+
+    function render() {
+      document.title = `${PROFILE.name} | Offensive Security`;
+
+      $("#heroName").innerHTML =
+        `${escapeHtml(PROFILE.name.split(" ")[0])}<br><span>${escapeHtml(PROFILE.name.split(" ").slice(1).join(" "))}.</span>`;
+
+      $("#headline").textContent = PROFILE.headline;
+      $("#intro").textContent = PROFILE.intro;
+      $("#aboutCopy").textContent = PROFILE.about;
+      $("#year").textContent = new Date().getFullYear();
+
+      $("#monogram").textContent = PROFILE.name
+        .split(/\s+/)
+        .map(part => part[0])
+        .slice(0, 2)
+        .join("")
+        .toUpperCase();
+
+      $("#statusText").textContent = PROFILE.availability.label;
+      $("#status").classList.toggle("visible", Boolean(PROFILE.availability.enabled));
+
+      const linkedinUrl = safeUrl(PROFILE.linkedin);
+      if (linkedinUrl) $("#linkedinHero").href = linkedinUrl;
+
+      const photo = safeAsset(PROFILE.profileImage);
+
+      if (photo) {
+        $("#portrait").innerHTML = `
+          <img src="${escapeHtml(photo)}"
+               alt="Professional portrait of ${escapeHtml(PROFILE.name)}"
+               fetchpriority="high">
+        `;
+      }
+
+      $("#interestGrid").innerHTML = PROFILE.interests
+        .map((interest, index) => `
+          <article class="interest">
+            <div class="num">FOCUS / 0${index + 1}</div>
+            <h3>${escapeHtml(interest)}</h3>
+          </article>
+        `)
+        .join("");
+
+      // Technical skills: display all items as green rounded tags.
+      $("#skillGrid").innerHTML = PROFILE.skills
+        .flatMap(group => group.items || [])
+        .map(skill => `<span class="tag">${escapeHtml(skill)}</span>`)
+        .join("");
+
+      $("#projectFilters").innerHTML = [
+        "All projects",
+        ...PROFILE.projectCategories
+      ].map((category, index) => `
+        <button class="filter"
+                type="button"
+                data-filter="${index ? escapeHtml(category) : "all"}"
+                aria-pressed="${index === 0}">
+          ${escapeHtml(category)}
+        </button>
+      `).join("");
+
+      renderProjects("all");
+
+      $("#projectFilters").addEventListener("click", event => {
+        const button = event.target.closest("button[data-filter]");
+        if (!button) return;
+
+        $("#projectFilters").querySelectorAll("button").forEach(item => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+
+        renderProjects(button.dataset.filter);
+      });
+
+      $("#writeupGrid").innerHTML = PROFILE.writeups.length
+        ? PROFILE.writeups.map(writeup => `
+          <article class="record-card">
+            <div class="mono">
+              ${escapeHtml(writeup.type || "PUBLIC WRITE-UP")} ·
+              ${escapeHtml(writeup.date || "DATE NOT SET")}
+            </div>
+            <h3>${escapeHtml(writeup.title)}</h3>
+            <p>${escapeHtml(writeup.summary)}</p>
+            <p class="placeholder-line">
+              Category: ${escapeHtml(writeup.category || "Not specified")} ·
+              Impact: ${escapeHtml(writeup.impact || "Not specified")}
+            </p>
+            ${writeup.url ? `
+              <a class="project-links"
+                 href="${escapeHtml(safeUrl(writeup.url))}"
+                 target="_blank"
+                 rel="noopener">
+                Read full report ↗
+              </a>
+            ` : ""}
+          </article>
+        `).join("")
+        : emptyCard(
+            "PUBLIC WRITE-UPS",
+            "No public reports or educational lab write-ups have been provided."
+          );
+
+      const entries = [
+        ...(PROFILE.education || []).map(item => ({ ...item, kind: "EDUCATION" })),
+        ...(PROFILE.training || []).map(item => ({ ...item, kind: "TRAINING" })),
+        ...(PROFILE.experience || []).map(item => ({
+          ...item,
+          kind: item.type || "EXPERIENCE"
+        }))
+      ];
+
+      $("#backgroundGrid").innerHTML = entries.length
+        ? entries.map(item => `
+          <article class="timeline-card">
+            <div class="mono">
+              ${escapeHtml(item.kind)} · ${escapeHtml(item.dates || "DATES NOT SET")}
+            </div>
+            <h3>${escapeHtml(item.program || item.title || "")}</h3>
+            <p>
+              ${escapeHtml(item.organization || item.institution || "")}
+              ${item.status ? ` · ${escapeHtml(item.status)}` : ""}
+            </p>
+            ${item.detail ? `
+              <p class="placeholder-line">${escapeHtml(item.detail)}</p>
+            ` : ""}
+          </article>
+        `).join("")
+        : emptyCard(
+            "EDUCATION / TRAINING / EXPERIENCE",
+            "Add verified education, courses, internships, and employment as distinct entries."
+          );
+
+      const credentials = [
+        ...(PROFILE.certifications || []).map(item => ({
+          ...item,
+          kind: item.kind || "CERTIFICATION"
+        })),
+        ...(PROFILE.achievements || []).map(item => ({
+          ...item,
+          kind: item.kind || "ACHIEVEMENT"
+        }))
+      ];
+
+      $("#credentialGrid").innerHTML = credentials.length
+        ? credentials.map(item => {
+            const pdf = safeAsset(item.certificatePdf);
+            const image = safeAsset(item.certificateImage);
+            const verify = safeUrl(item.url);
+
+            return `
+              <article class="record-card">
+                <div class="mono">
+                  ${escapeHtml(item.kind)} · ${escapeHtml(item.status || "COMPLETED")}
+                </div>
+
+                <h3>${escapeHtml(item.title)}</h3>
+
+                <p>
+                  ${escapeHtml(item.issuer || "")}
+                  ${item.date ? ` · ${escapeHtml(item.date)}` : ""}
+                </p>
+
+                ${image ? `
+                  <a class="certificate-preview"
+                     href="${escapeHtml(image)}"
+                     target="_blank"
+                     rel="noopener">
+                    <img src="${escapeHtml(image)}"
+                         alt="Certificate image: ${escapeHtml(item.title)}"
+                         loading="lazy">
+                  </a>
+                ` : ""}
+
+                ${pdf ? `
+                  <a class="project-links"
+                     href="${escapeHtml(pdf)}"
+                     target="_blank"
+                     rel="noopener">
+                    Open certificate PDF ↗
+                  </a>
+                ` : ""}
+
+                ${verify ? `
+                  <a class="project-links"
+                     href="${escapeHtml(verify)}"
+                     target="_blank"
+                     rel="noopener">
+                    Verify ↗
+                  </a>
+                ` : ""}
+              </article>
+            `;
+          }).join("")
+        : emptyCard(
+            "CERTIFICATES & ACHIEVEMENTS",
+            "No certificate, bootcamp, workshop, or achievement details have been provided."
+          );
+
+      $("#socialGrid").innerHTML = profileLinks.map(profile => {
+        const raw = profile.key === "linkedin"
+          ? PROFILE.linkedin
+          : profile.key === "github"
+            ? PROFILE.github
+            : profile.key === "email"
+              ? PROFILE.email
+              : PROFILE.profiles[profile.key];
+
+        const url = profile.key === "email" && raw
+          ? `mailto:${raw}`
+          : safeUrl(raw);
+
+        const content = `
+          <span class="social-icon" aria-hidden="true">${profile.icon}</span>
+          <span class="social-info">
+            <strong>${profile.name}</strong>
+            <span>${url ? "Open profile ↗" : `Add ${profile.kind.toLowerCase()} link`}</span>
+          </span>
+        `;
+
+        return url
+          ? `
+            <a class="social-card"
+               href="${escapeHtml(url)}"
+               ${profile.key === "email" ? "" : 'target="_blank" rel="noopener noreferrer"'}>
+              ${content}
+            </a>
+          `
+          : `<div class="social-card pending">${content}</div>`;
+      }).join("");
+
+      $("#contactCopy").textContent = PROFILE.email
+        ? `Email ${PROFILE.email} or connect through LinkedIn.`
+        : "Add a professional email address in the profile configuration, or connect through LinkedIn.";
+
+      $("#contactButton").href = linkedinUrl || "#profiles";
+
+      const cv = safeAsset(PROFILE.cvPath);
+
+      if (cv) {
+        $("#cvLink").href = cv;
+        $("#cvLink").setAttribute("download", "");
+        $("#cvLink").removeAttribute("data-cv-placeholder");
+      } else {
+        $("#cvLink").setAttribute("data-cv-placeholder", "true");
+      }
+    }
+
+    function renderProjects(filter) {
+      const items = PROFILE.projects.filter(
+        project => filter === "all" || project.category === filter
+      );
+
+      $("#projectGrid").innerHTML = items.length
+        ? items.map(project => `
+          <article class="project">
+            <div class="project-media">
+              ${project.image
+                ? `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt || `Project visual for ${project.title}`)}">`
+                : "PROJECT VISUAL / OPTIONAL"}
+            </div>
+
+            <div class="project-body">
+              <div class="mono">
+                ${escapeHtml(project.category || "PROJECT")} ·
+                ${escapeHtml(project.type || "LAB / EDUCATIONAL")}
+              </div>
+
+              <h3>${escapeHtml(project.title)}</h3>
+              <p>${escapeHtml(project.description)}</p>
+
+              ${project.role ? `
+                <p class="placeholder-line">Role: ${escapeHtml(project.role)}</p>
+              ` : ""}
+
+              ${project.learning ? `
+                <p class="placeholder-line">Learning: ${escapeHtml(project.learning)}</p>
+              ` : ""}
+
+              ${project.remediation ? `
+                <p class="placeholder-line">Remediation: ${escapeHtml(project.remediation)}</p>
+              ` : ""}
+
+              ${project.tools?.length ? `
+                <div class="project-meta">
+                  ${project.tools.map(tool =>
+                    `<span class="tag">${escapeHtml(tool)}</span>`
+                  ).join("")}
+                </div>
+              ` : ""}
+
+              <div class="project-links">
+                ${project.github ? `
+                  <a href="${escapeHtml(safeUrl(project.github))}" target="_blank" rel="noopener">GitHub ↗</a>
+                ` : ""}
+
+                ${project.writeup ? `
+                  <a href="${escapeHtml(safeUrl(project.writeup))}" target="_blank" rel="noopener">Write-up ↗</a>
+                ` : ""}
+
+                ${project.demo ? `
+                  <a href="${escapeHtml(safeUrl(project.demo))}" target="_blank" rel="noopener">Demo ↗</a>
+                ` : ""}
+              </div>
+            </div>
+          </article>
+        `).join("")
+        : emptyCard(
+            filter === "all" ? "NO PUBLIC PROJECTS" : filter.toUpperCase(),
+            "No verified project has been added here yet. Add an authorized assessment, lab, automation, research, or academic project to PROFILE.projects."
+          );
+    }
+
+    $("#cvLink").addEventListener("click", event => {
+      if (event.currentTarget.dataset.cvPlaceholder) {
+        event.preventDefault();
+        $("#cvDialog").showModal();
+      }
+    });
+
+    $("#closeDialog").addEventListener("click", () => {
+      $("#cvDialog").close();
+    });
+
+    const toggle = $("#menuToggle");
+    const nav = $("#mainNav");
+
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("menu-open", open);
+    });
+
+    nav.addEventListener("click", event => {
+      if (event.target.closest("a")) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("menu-open");
+      }
+    });
+
+    function scrollUi() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      $("#progress").style.width = `${max > 0 ? scrollY / max * 100 : 0}%`;
+    }
+
+    addEventListener("scroll", scrollUi, { passive: true });
+    scrollUi();
+
+    if (
+      "IntersectionObserver" in window &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("shown");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+
+      document.querySelectorAll(".reveal").forEach(element => {
+        observer.observe(element);
+      });
+    } else {
+      document.querySelectorAll(".reveal").forEach(element => {
+        element.classList.add("shown");
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
